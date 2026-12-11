@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari Jamu — Minuman Herbal Cold-Pressed & Wellness Elixir</title>
+  <meta name="description" content="Jamu modern cold-pressed tanpa pengawet, program detox 7 hari, hampers kesehatan, dan pengadaan wellness kantor. Kelola katalog lewat Panel Admin CMS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #EAF0E5;
+      --ink: #16261D;
+      --muted: #52665B;
+      --accent: #184E37;
+      --accent-soft: #DFECE4;
+      --gold: #D97706;
+      --border: #D6E2D9;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(22, 38, 29, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    .promo-notif { position: fixed; left: 20px; bottom: 20px; z-index: 80; max-width: 390px; background: var(--accent); color: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(22,38,29,0.28); display: flex; align-items: flex-start; gap: 12px; border: 1px solid rgba(255,255,255,0.14); animation: slideUp .35s ease; }
+    .promo-notif.is-hidden { display: none; }
+    .promo-notif__badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #FDE68A; margin-bottom: 2px; }
+    .promo-notif__text { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.94); }
+    .promo-notif__close { width: 26px; height: 26px; border-radius: 99px; background: rgba(255,255,255,0.14); color: #fff; font-size: 14px; flex-shrink: 0; display: grid; place-items: center; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(246, 248, 244, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; color: var(--accent); }
+    .brand__mark { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; }
+    .nav__links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav__links a:hover { color: var(--accent); }
+    .nav__actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .2s; }
+    .btn--primary { background: var(--accent); color: #fff; }
+    .btn--primary:hover { background: #103827; transform: translateY(-1px); }
+    .btn--gold { background: var(--gold); color: #fff; }
+    .btn--gold:hover { background: #B45309; }
+    .btn--outline { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .cart-badge { background: #F59E0B; color: #16261D; border-radius: 99px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+
+    .hero { padding: 64px 0 56px; }
+    .hero__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .hero__tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(38px, 4.8vw, 58px); line-height: 1.08; color: var(--ink); margin-bottom: 18px; font-weight: 700; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 540px; margin-bottom: 28px; }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero__stats { display: flex; gap: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .stat__val { font-size: 24px; font-weight: 700; color: var(--accent); }
+    .stat__lbl { font-size: 13px; color: var(--muted); }
+    .hero__media { position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; background: var(--surface-alt); }
+    .hero__media img { width: 100%; height: 100%; object-fit: cover; }
+    .hero__card { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 16px 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+    .section { padding: 72px 0; }
+    .section--white { background: var(--surface); }
+    .section__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section__eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 6px; }
+    .section__title { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; font-weight: 700; }
+    .section__desc { color: var(--muted); max-width: 520px; font-size: 15px; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .flow-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .flow-card__num { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+    .flow-card h3 { font-size: 21px; margin-bottom: 8px; }
+    .flow-card p { font-size: 14px; color: var(--muted); }
+
+    .catalog-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+    .tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-box { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; min-width: 240px; font-family: inherit; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .prod-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: .2s; }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .prod-card__img { aspect-ratio: 16/10; background: var(--surface-alt); overflow: hidden; position: relative; }
+    .prod-card__img img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-card__cat { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.94); color: var(--accent); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .prod-card__body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .prod-card__title { font-size: 22px; margin-bottom: 6px; }
+    .prod-card__desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
+    .prod-card__var { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 13px; margin-bottom: 14px; background: var(--bg); }
+    .prod-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .prod-card__price { font-size: 17px; font-weight: 700; color: var(--accent); }
+
+    .lead-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
+    .lead-info { background: var(--accent); color: #fff; border-radius: 24px; padding: 36px; }
+    .lead-info h2 { font-size: 36px; margin-bottom: 12px; }
+    .lead-info p { color: rgba(255,255,255,.84); margin-bottom: 24px; font-size: 15px; }
+    .lead-list { list-style: none; display: grid; gap: 12px; font-size: 14px; }
+    .lead-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea { padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 14px; background: var(--bg); }
+    .field textarea { resize: vertical; min-height: 92px; }
+
+    .footer { background: var(--ink); color: #fff; padding: 48px 0 28px; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .footer p, .footer li { font-size: 14px; color: rgba(255,255,255,.72); list-style: none; margin-bottom: 8px; }
+    .footer h4 { font-size: 15px; margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .footer__bot { padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.55); flex-wrap: wrap; gap: 10px; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(22,38,29,.5); z-index: 90; display: none; justify-content: flex-end; }
+    .drawer-backdrop.is-open { display: flex; }
+    .drawer { width: 100%; max-width: 440px; background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; overflow-y: auto; }
+    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color:#fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 500; z-index: 120; display: none; box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+    .toast.is-show { display: block; }
+
+    @media (max-width: 960px) { .hero__grid, .lead-grid, .footer__grid { grid-template-columns: 1fr; } .flow-grid, .prod-grid { grid-template-columns: repeat(2, 1fr); } .nav__links { display: none; } }
+    @media (max-width: 620px) { .flow-grid, .prod-grid, .form-grid { grid-template-columns: 1fr; } .promo-notif { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+  </style>
+</head>
+<body>
+  <aside class="promo-notif" id="promoNotif" role="status" aria-live="polite">
+    <div>
+      <div class="promo-notif__badge">Promo Wellness</div>
+      <div class="promo-notif__text" id="promoText">Diskon 15% untuk Paket Langganan Jamu Mingguan (7 botol) & Gratis Pengiriman Pagi.</div>
+    </div>
+    <button type="button" class="promo-notif__close" id="closePromoBtn" aria-label="Tutup notifikasi promo">×</button>
+  </aside>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#beranda" class="brand"><span class="brand__mark">SJ</span><span id="brandName">Sari Jamu</span></a>
+      <nav class="nav__links">
+        <a href="#beranda">Beranda</a>
+        <a href="#alur">Program Wellness</a>
+        <a href="#katalog">Varian Jamu</a>
+        <a href="#penawaran">Wellness Kantor</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="admin.html" class="btn btn--outline">Panel Admin (CMS)</a>
+        <button class="btn btn--primary" id="openCartBtn">Keranjang <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="beranda">
+    <div class="container hero__grid">
+      <div>
+        <div class="hero__tag" id="heroTag">Botanical Cold-Pressed & Jamu Modern</div>
+        <h1 id="heroTitle">Racikan Rempah Nusantara Murni, Diperas Dingin untuk Imunitas Harian.</h1>
+        <p id="heroSubtitle">Kunyit asam, beras kencur, hingga temulawak jahe merah dalam botol kaca higienis tanpa gula rafinasi. Tersedia paket rutin mingguan dan pengadaan wellness perusahaan.</p>
+        <div class="hero__cta">
+          <a href="#katalog" class="btn btn--primary">Pilih Varian Jamu</a>
+          <a href="#penawaran" class="btn btn--gold">Program Wellness Kantor</a>
+        </div>
+        <div class="hero__stats">
+          <div><div class="stat__val">100%</div><div class="stat__lbl">Rempah Organik Segar</div></div>
+          <div><div class="stat__val">0%</div><div class="stat__lbl">Pengawet & Pemanis Buatan</div></div>
+          <div><div class="stat__val">BPOM</div><div class="stat__lbl">Diproduksi Higienis</div></div>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=1000&q=80" alt="Minuman herbal cold-pressed Sari Jamu">
+        <div class="hero__card">
+          <div>
+            <strong style="display:block;font-size:15px;">Diperas Segar Setiap Subuh</strong>
+            <span style="font-size:13px;color:var(--muted);">Atur paket detox & stok botol lewat Panel Admin CMS</span>
+          </div>
+          <a href="#katalog" class="btn btn--primary" style="padding:8px 16px;font-size:13px;">Pesan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="alur">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Alur Program Wellness</div>
+          <h2 class="section__title">Kebiasaan Sehat yang Praktis & Terjadwal</h2>
+        </div>
+        <p class="section__desc">Mulai dari pemilihan formula rempah sesuai kebutuhan tubuh hingga pengiriman rutin ke rumah atau kantor Anda.</p>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card"><div class="flow-card__num">01</div><h3>Pilih Formula</h3><p>Tentukan varian imunitas, pencernaan, atau energi sesuai kebutuhan harian Anda.</p></div>
+        <div class="flow-card"><div class="flow-card__num">02</div><h3>Atur Kemasan</h3><p>Pilih ukuran botol 250ml, 500ml, atau paket program 7 hari dalam box dingin.</p></div>
+        <div class="flow-card"><div class="flow-card__num">03</div><h3>Jadwal Kirim</h3><p>Pesanan dikirim pagi hari dalam kondisi dingin agar enzim dan nutrisi terjaga.</p></div>
+        <div class="flow-card"><div class="flow-card__num">04</div><h3>Kelola di CMS</h3><p>Admin memperbarui varian musiman, pesanan harian, dan permintaan corporate di admin.html.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="katalog">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <div class="section__eyebrow">Katalog Herbal</div>
+          <h2 class="section__title">Pilih Jamu, Elixir & Paket Detox</h2>
+        </div>
+        <p class="section__desc">Seluruh daftar produk di bawah ini terhubung langsung dengan Panel Admin CMS.</p>
+      </div>
+      <div class="catalog-controls">
+        <div class="tabs" id="catTabs">
+          <button class="tab is-active" data-cat="all">Semua</button>
+          <button class="tab" data-cat="Jamu Klasik">Jamu Klasik</button>
+          <button class="tab" data-cat="Immunity Shot">Immunity Shot</button>
+          <button class="tab" data-cat="Paket Wellness">Paket Wellness</button>
+        </div>
+        <input type="search" class="search-box" id="searchProd" placeholder="Cari kunyit, kencur, detox...">
+      </div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="penawaran">
+    <div class="container lead-grid">
+      <div class="lead-info">
+        <div class="section__eyebrow" style="color:#FDE68A;">Formulir Prospek & Corporate Wellness</div>
+        <h2>Hadirkan Minuman Herbal Sehat untuk Karyawan atau Hampers Perusahaan?</h2>
+        <p>Kami melayani langganan kulkas kantor mingguan, hampers kesehatan dengan kartu ucapan custom, serta booth jamu untuk acara korporat.</p>
+        <ul class="lead-list">
+          <li>✓ Paket pantry kantor mulai 30 botol per minggu</li>
+          <li>✓ Custom label botol & pita hampers logo perusahaan</li>
+          <li>✓ Konsultasi menu herbal sesuai tema acara</li>
+          <li>✓ Pengiriman terjadwal dengan invoice resmi</li>
+        </ul>
+      </div>
+      <form class="lead-form" id="leadForm">
+        <h3 style="font-size:26px;margin-bottom:18px;">Permintaan Penawaran Wellness</h3>
+        <div class="form-grid">
+          <div class="field"><label>Nama Lengkap / HR</label><input type="text" id="leadName" required placeholder="Contoh: Rina Kusuma"></div>
+          <div class="field"><label>No. WhatsApp</label><input type="tel" id="leadWa" required placeholder="0812-xxxx-xxxx"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Jenis Pengadaan</label>
+            <select id="leadType">
+              <option>Langganan Pantry Kantor</option>
+              <option>Hampers Kesehatan Korporat</option>
+              <option>Booth Jamu Event / Pernikahan</option>
+              <option>Program Detox Grup</option>
+            </select>
+          </div>
+          <div class="field"><label>Estimasi Jumlah Botol</label><input type="text" id="leadBudget" placeholder="Contoh: 50 botol / minggu"></div>
+        </div>
+        <div class="field"><label>Catatan Varian & Jadwal</label><textarea id="leadNote" placeholder="Contoh: Campur kunyit asam & beras kencur, kirim setiap Senin pagi..."></textarea></div>
+        <button type="submit" class="btn btn--primary" style="width:100%;">Kirim Permintaan Penawaran</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><h4 id="footBrand">Sari Jamu Botanical</h4><p>Produsen jamu modern cold-pressed di Solo & Yogyakarta. Menggabungkan resep warisan keraton dengan standar produksi higienis.</p></div>
+        <div><h4>Navigasi Cepat</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#alur">Program Wellness</a></li><li><a href="#katalog">Varian Jamu</a></li><li><a href="admin.html">Panel Admin (CMS)</a></li></ul></div>
+        <div><h4>Rumah Produksi & Kontak</h4><p id="footAddr">Jl. Slamet Riyadi No. 210, Surakarta</p><p id="footWa">WhatsApp: +62 812-7700-8899</p><p>Produksi & Kirim: 06.00 – 17.00 WIB</p></div>
+      </div>
+      <div class="footer__bot"><span>© 2026 Sari Jamu. All rights reserved.</span><span>Website Paket Premium • Storefront + Panel Admin CMS</span></div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <div class="drawer">
+      <div class="drawer__head"><h3 style="font-size:24px;">Keranjang Belanja</h3><button id="closeCartBtn" style="font-size:22px;">✕</button></div>
+      <div id="cartItems" style="flex:1;"></div>
+      <div style="padding-top:16px;border-top:1px solid var(--border);margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px;"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+        <form id="checkoutForm">
+          <div class="field"><label>Nama Penerima</label><input type="text" id="ordName" required placeholder="Nama Anda"></div>
+          <div class="field"><label>No. WhatsApp</label><input type="tel" id="ordWa" required placeholder="0812-xxxx-xxxx"></div>
+          <div class="field"><label>Alamat Pengiriman</label><input type="text" id="ordAddr" required placeholder="Alamat lengkap"></div>
+          <button type="submit" class="btn btn--primary" style="width:100%;">Konfirmasi Pesanan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_CONTENT = { brandName:'Sari Jamu', promoText:'Diskon 15% untuk Paket Langganan Jamu Mingguan (7 botol) & Gratis Pengiriman Pagi.', heroTag:'Botanical Cold-Pressed & Jamu Modern', heroTitle:'Racikan Rempah Nusantara Murni, Diperas Dingin untuk Imunitas Harian.', heroSubtitle:'Kunyit asam, beras kencur, hingga temulawak jahe merah dalam botol kaca higienis tanpa gula rafinasi. Tersedia paket rutin mingguan dan pengadaan wellness perusahaan.', footAddr:'Jl. Slamet Riyadi No. 210, Surakarta', footWa:'WhatsApp: +62 812-7700-8899' };
+    const DEFAULT_PRODUCTS = [
+      { id:1, name:'Kunyit Asam Murni', cat:'Jamu Klasik', price:28000, desc:'Perasan kunyit induk segar, asam jawa pilihan, dan gula aren organik tanpa pengawet.', variants:['Botol 250ml','Botol 500ml','Box 6×250ml'], img:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80' },
+      { id:2, name:'Beras Kencur Hangat', cat:'Jamu Klasik', price:28000, desc:'Kencur aromatik dan beras sangrai lembut untuk memulihkan stamina dan melegakan tenggorokan.', variants:['Botol 250ml','Botol 500ml','Box 6×250ml'], img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80' },
+      { id:3, name:'Turmeric Ginger Shot', cat:'Immunity Shot', price:45000, desc:'Konsentrat jahe emprit, kunyit, lemon lokal, dan lada hitam untuk booster pagi.', variants:['Pack 3×60ml','Pack 7×60ml'], img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80' },
+      { id:4, name:'Temulawak Sereh Elixir', cat:'Jamu Klasik', price:32000, desc:'Temulawak segar dipadu serai wangi dan madu hutan untuk menjaga fungsi pencernaan.', variants:['Botol 250ml','Botol 500ml'], img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80' },
+      { id:5, name:'Rosella Kayu Manis', cat:'Immunity Shot', price:30000, desc:'Infusi kelopak rosella merah kaya antioksidan dengan aroma kayu manis Ceylon.', variants:['Botol 250ml','Botol 500ml'], img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80' },
+      { id:6, name:'Paket Detox Wellness 7 Hari', cat:'Paket Wellness', price:195000, desc:'7 botol varian kurasi harian plus panduan konsumsi pagi dan malam dalam tas pendingin.', variants:['Paket 7×250ml','Paket 14×250ml'], img:'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80' }
+    ];
+    const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    let content = loadJSON('sj_content', DEFAULT_CONTENT), products = loadJSON('sj_products', DEFAULT_PRODUCTS), orders = loadJSON('sj_orders', []), leads = loadJSON('sj_leads', []), cart = [], activeCat = 'all';
+    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const toast = m => { const el = document.getElementById('toast'); el.textContent = m; el.classList.add('is-show'); setTimeout(() => el.classList.remove('is-show'), 2800); };
+    const promoNotif = document.getElementById('promoNotif');
+    if (sessionStorage.getItem('sj_promo_closed') === '1') promoNotif.classList.add('is-hidden');
+    document.getElementById('closePromoBtn').onclick = () => { promoNotif.classList.add('is-hidden'); sessionStorage.setItem('sj_promo_closed', '1'); };
+    function applyContent() { brandName.textContent = content.brandName; footBrand.textContent = content.brandName + ' Botanical'; promoText.textContent = content.promoText; heroTag.textContent = content.heroTag; heroTitle.textContent = content.heroTitle; heroSubtitle.textContent = content.heroSubtitle; footAddr.textContent = content.footAddr; footWa.textContent = content.footWa; }
+    function renderProducts() {
+      const q = searchProd.value.toLowerCase();
+      const filtered = products.filter(p => (activeCat === 'all' || p.cat === activeCat) && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+      prodGrid.innerHTML = filtered.map(p => `<article class="prod-card"><div class="prod-card__img"><span class="prod-card__cat">${p.cat}</span><img src="${p.img}" alt="${p.name}"></div><div class="prod-card__body"><h3 class="prod-card__title">${p.name}</h3><p class="prod-card__desc">${p.desc}</p><select class="prod-card__var" id="var-${p.id}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="prod-card__foot"><span class="prod-card__price">${rp(p.price)}</span><button class="btn btn--primary" style="padding:9px 16px;font-size:13px;" onclick="addToCart(${p.id})">+ Keranjang</button></div></div></article>`).join('') || '<p style="color:var(--muted);">Produk tidak ditemukan.</p>';
+    }
+    window.addToCart = id => { const p = products.find(x => x.id === id); if (!p) return; const sel = document.getElementById('var-' + id); const variant = sel ? sel.value : 'Reguler'; const ex = cart.find(c => c.id === id && c.variant === variant); if (ex) ex.qty += 1; else cart.push({ id:p.id, name:p.name, price:p.price, variant, qty:1 }); renderCart(); toast(p.name + ' masuk ke keranjang'); };
+    function renderCart() {
+      cartCount.textContent = cart.reduce((s, c) => s + c.qty, 0);
+      cartTotal.textContent = rp(cart.reduce((s, c) => s + c.price * c.qty, 0));
+      if (!cart.length) { cartItems.innerHTML = '<p style="color:var(--muted);padding:20px 0;">Keranjang masih kosong.</p>'; return; }
+      cartItems.innerHTML = cart.map((c, i) => `<div class="cart-item"><div><strong style="font-size:14px;display:block;">${c.name}</strong><span style="font-size:12px;color:var(--muted);">${c.variant} • ${rp(c.price)}</span></div><div class="qty-ctrl"><button class="qty-btn" onclick="chgQty(${i},-1)">-</button><span>${c.qty}</span><button class="qty-btn" onclick="chgQty(${i},1)">+</button></div></div>`).join('');
+    }
+    window.chgQty = (i, d) => { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); };
+    openCartBtn.onclick = () => cartBackdrop.classList.add('is-open');
+    closeCartBtn.onclick = () => cartBackdrop.classList.remove('is-open');
+    checkoutForm.onsubmit = e => { e.preventDefault(); if (!cart.length) return toast('Keranjang masih kosong.'); orders.unshift({ id:'SJ-'+String(Date.now()).slice(-5), customer:ordName.value, wa:ordWa.value, address:ordAddr.value, items:cart.map(c=>`${c.name} (${c.variant}) x${c.qty}`).join(', '), total:cart.reduce((s,c)=>s+c.price*c.qty,0), status:'Baru', date:new Date().toLocaleDateString('id-ID') }); saveJSON('sj_orders', orders); cart=[]; renderCart(); e.target.reset(); cartBackdrop.classList.remove('is-open'); toast('Pesanan jamu berhasil dibuat!'); };
+    leadForm.onsubmit = e => { e.preventDefault(); leads.unshift({ id:'LD-'+String(Date.now()).slice(-4), name:leadName.value, wa:leadWa.value, type:leadType.value, budget:leadBudget.value||'-', note:leadNote.value||'-', date:new Date().toLocaleDateString('id-ID') }); saveJSON('sj_leads', leads); e.target.reset(); toast('Permintaan penawaran terkirim!'); };
+    catTabs.onclick = e => { const btn = e.target.closest('.tab'); if (!btn) return; document.querySelectorAll('#catTabs .tab').forEach(t => t.classList.remove('is-active')); btn.classList.add('is-active'); activeCat = btn.dataset.cat; renderProducts(); };
+    searchProd.oninput = renderProducts;
+    applyContent(); renderProducts(); renderCart();
+  </script>
+</body>
+</html>
