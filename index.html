@@ -107,6 +107,7 @@
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 12.5px; font-weight: 600; }
     .field input, .field select, .field textarea { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-family: inherit; font-size: 14px; }
+    .field textarea { resize: none; }
 
     .footer { background: var(--ink); color: #fff; padding: 48px 0 28px; }
     .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.12); }
@@ -114,13 +115,6 @@
     .footer h4 { font-size: 15px; margin-bottom: 12px; }
     .footer__bot { padding-top: 18px; display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.55); flex-wrap: wrap; gap: 10px; }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(29,39,33,.5); z-index: 90; display: none; justify-content: flex-end; }
-    .drawer-backdrop.is-open { display: flex; }
-    .drawer { width: 100%; max-width: 430px; background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; overflow-y: auto; }
-    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); font-weight: 700; }
     .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; z-index: 120; display: none; }
     .toast.is-show { display: block; }
 
@@ -147,8 +141,7 @@
       </nav>
       <a href="#beranda" class="brand" id="brandName">Sari Jamu</a>
       <div class="nav__right">
-        <a href="admin.html" class="btn btn--outline">Panel Admin (CMS)</a>
-        <button class="btn btn--sage" id="openCartBtn">Keranjang <span class="cart-badge" id="cartCount">0</span></button>
+        <a href="admin.html" class="btn btn--sage">Panel Admin (CMS)</a>
       </div>
     </div>
   </header>
@@ -249,25 +242,10 @@
         <div><h4>Navigasi Cepat</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#alur">Program Wellness</a></li><li><a href="#katalog">Varian Jamu</a></li><li><a href="admin.html">Panel Admin (CMS)</a></li></ul></div>
         <div><h4>Rumah Produksi & Kontak</h4><p id="footAddr">Jl. Slamet Riyadi No. 210, Surakarta</p><p id="footWa">WhatsApp: +62 812-7700-8899</p><p>Produksi & Kirim: 06.00 – 17.00 WIB</p></div>
       </div>
-      <div class="footer__bot"><span>© 2026 Sari Jamu.</span><span>Paket Premium • Storefront + Panel Admin CMS</span></div>
+      <div class="footer__bot"><span>© 2026 Sari Jamu.</span><span>Paket Medium • Storefront + Panel Admin CMS</span></div>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" id="cartBackdrop">
-    <div class="drawer">
-      <div class="drawer__head"><h3 style="font-size:24px;">Keranjang Belanja</h3><button id="closeCartBtn" style="font-size:20px;">✕</button></div>
-      <div id="cartItems" style="flex:1;"></div>
-      <div style="padding-top:14px;border-top:1px solid var(--border);margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px;"><span>Total</span><span id="cartTotal">Rp 0</span></div>
-        <form id="checkoutForm">
-          <div class="field"><label>Nama Penerima</label><input type="text" id="ordName" required placeholder="Nama Anda"></div>
-          <div class="field"><label>No. WhatsApp</label><input type="tel" id="ordWa" required placeholder="0812-xxxx-xxxx"></div>
-          <div class="field"><label>Alamat Pengiriman</label><input type="text" id="ordAddr" required placeholder="Alamat lengkap"></div>
-          <button type="submit" class="btn btn--sage" style="width:100%;">Konfirmasi Pesanan</button>
-        </form>
-      </div>
-    </div>
-  </div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -282,7 +260,7 @@
     ];
     const loadJSON=(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb;}catch{return fb;}};
     const saveJSON=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-    let content=loadJSON('sj_content',DEFAULT_CONTENT),products=loadJSON('sj_products',DEFAULT_PRODUCTS),orders=loadJSON('sj_orders',[]),leads=loadJSON('sj_leads',[]),cart=[],activeCat='all';
+    let content=loadJSON('sj_content',DEFAULT_CONTENT),products=loadJSON('sj_products',DEFAULT_PRODUCTS),leads=loadJSON('sj_leads',[]),activeCat='all';
     const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
     const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('is-show');setTimeout(()=>el.classList.remove('is-show'),2800);};
     if(sessionStorage.getItem('sj_promo_closed')==='1')promoNotif.classList.add('is-hidden');
@@ -291,18 +269,13 @@
     function renderProducts(){
       const q=searchProd.value.toLowerCase();
       const f=products.filter(p=>(activeCat==='all'||p.cat===activeCat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
-      prodGrid.innerHTML=f.map(p=>`<article class="arch-card"><div class="arch-card__img"><img src="${p.img}" alt="${p.name}"><span class="arch-card__cat">${p.cat}</span></div><h3 class="arch-card__title">${p.name}</h3><p class="arch-card__desc">${p.desc}</p><select class="arch-card__var" id="var-${p.id}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="arch-card__foot"><span class="arch-card__price">${rp(p.price)}</span><button class="btn btn--sage" style="padding:8px 14px;font-size:12.5px;" onclick="addToCart(${p.id})">+ Keranjang</button></div></article>`).join('')||'<p>Produk tidak ditemukan.</p>';
+      prodGrid.innerHTML=f.map(p=>`<article class="arch-card"><div class="arch-card__img"><img src="${p.img}" alt="${p.name}"><span class="arch-card__cat">${p.cat}</span></div><h3 class="arch-card__title">${p.name}</h3><p class="arch-card__desc">${p.desc}</p><select class="arch-card__var" id="var-${p.id}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="arch-card__foot"><span class="arch-card__price">${rp(p.price)}</span><button class="btn btn--sage" style="padding:8px 14px;font-size:12.5px;" onclick="orderViaWa(${p.id})">Pesan via WA</button></div></article>`).join('')||'<p>Produk tidak ditemukan.</p>';
     }
-    window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const v=(document.getElementById('var-'+id)||{}).value||'Reguler';const ex=cart.find(c=>c.id===id&&c.variant===v);if(ex)ex.qty++;else cart.push({id:p.id,name:p.name,price:p.price,variant:v,qty:1});renderCart();toast(p.name+' masuk keranjang');};
-    function renderCart(){cartCount.textContent=cart.reduce((s,c)=>s+c.qty,0);cartTotal.textContent=rp(cart.reduce((s,c)=>s+c.price*c.qty,0));if(!cart.length){cartItems.innerHTML='<p style="color:var(--muted);padding:20px 0;">Keranjang masih kosong.</p>';return;}cartItems.innerHTML=cart.map((c,i)=>`<div class="cart-item"><div><strong style="font-size:14px;display:block;">${c.name}</strong><span style="font-size:12px;color:var(--muted);">${c.variant} • ${rp(c.price)}</span></div><div class="qty-ctrl"><button class="qty-btn" onclick="chgQty(${i},-1)">-</button><span>${c.qty}</span><button class="qty-btn" onclick="chgQty(${i},1)">+</button></div></div>`).join('');}
-    window.chgQty=(i,d)=>{cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();};
-    openCartBtn.onclick=()=>cartBackdrop.classList.add('is-open');
-    closeCartBtn.onclick=()=>cartBackdrop.classList.remove('is-open');
-    checkoutForm.onsubmit=e=>{e.preventDefault();if(!cart.length)return toast('Keranjang kosong.');orders.unshift({id:'SJ-'+String(Date.now()).slice(-5),customer:ordName.value,wa:ordWa.value,address:ordAddr.value,items:cart.map(c=>`${c.name} (${c.variant}) x${c.qty}`).join(', '),total:cart.reduce((s,c)=>s+c.price*c.qty,0),status:'Baru',date:new Date().toLocaleDateString('id-ID')});saveJSON('sj_orders',orders);cart=[];renderCart();e.target.reset();cartBackdrop.classList.remove('is-open');toast('Pesanan jamu berhasil dibuat!');};
+    window.orderViaWa=id=>{const p=products.find(x=>x.id===id);if(!p)return;const v=(document.getElementById('var-'+id)||{}).value||'Reguler';const d=(content.footWa||'6281277008899').replace(/\D/g,'').replace(/^0/,'62');window.open(`https://wa.me/${d}?text=${encodeURIComponent(`Halo ${content.brandName}, saya ingin memesan *${p.name}* (${v}) - ${rp(p.price)}. Mohon info total & rekening pembayaran.`)}`,'_blank','noopener');};
     leadForm.onsubmit=e=>{e.preventDefault();leads.unshift({id:'LD-'+String(Date.now()).slice(-4),name:leadName.value,wa:leadWa.value,type:leadType.value,budget:leadBudget.value||'-',note:leadNote.value||'-',date:new Date().toLocaleDateString('id-ID')});saveJSON('sj_leads',leads);e.target.reset();toast('Permintaan penawaran terkirim!');};
     catTabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#catTabs .tab').forEach(t=>t.classList.remove('is-active'));b.classList.add('is-active');activeCat=b.dataset.cat;renderProducts();};
     searchProd.oninput=renderProducts;
-    applyContent();renderProducts();renderCart();
+    applyContent();renderProducts();
   </script>
 </body>
 </html>
